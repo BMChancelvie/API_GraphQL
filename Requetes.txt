@@ -1,0 +1,47 @@
+--------------------------- Select All -----------------------------------
+
+query {
+  books {
+    id
+    titre
+    nomEcrivain
+    editeur
+    edition
+    dateSortie
+  }
+}
+
+
+------------------------- Créer un livre ---------------------------------
+
+mutation {
+  createBook(input: {
+    titre: "Alix aux pays des merveilles 2"
+    editeur: "Presence Africaine"
+    nomEcrivain: "Chancelvie"
+    edition: "2025"
+    dateSortie: "2025-11-27"
+  }) {
+    id
+    titre
+    nomEcrivain
+    edition
+    dateSortie
+  }
+}
+
+------------------------ Mise à jour d'un livre --------------------------
+
+mutation {
+  updateBook(id: "217b4d85-1bcb-463e-ae28-efcd1c1dcdd6", input: {
+    edition: "2024"
+    dateSortie: "2024-11-29"
+  }) {
+    edition
+    dateSortie
+  }
+}
+
+------------------------------- Execution -----------------------------
+node server.js
+http://localhost:4000/
